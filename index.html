@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>محمدسبحان رضایی | رزومه شخصی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+    :root{--bg:#101010;--panel:#181818;--panel2:#202020;--text:#f7f7f5;--muted:#a7a7a2;--orange:#ff6a1a;--line:rgba(255,255,255,.11);--glow:rgba(255,106,26,.22)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn, sans-serif;overflow-x:hidden;cursor:none}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    #pointer{position:fixed;z-index:1000;pointer-events:none;width:18px;height:18px;border:1px solid var(--orange);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode: difference}
+    #aura{position:fixed;z-index:0;pointer-events:none;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);transform:translate(-50%,-50%);transition:opacity .3s}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;border-bottom:1px solid var(--line);position:relative;z-index:10;background:rgba(16,16,16,.78);backdrop-filter:blur(16px)}
+    .brand{font-weight:900;letter-spacing:-1px;font-size:1.05rem}.brand b{color:var(--orange)} nav{display:flex;gap:28px;color:var(--muted);font-size:.88rem}nav a{transition:.25s}nav a:hover{color:var(--orange)}
+    .status{font-size:.75rem;color:#c6c6c1;display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;border-radius:50%;background:#70d69b;box-shadow:0 0 12px #70d69b}
+    main,footer{position:relative;z-index:2}.hero{min-height:calc(100vh - 82px);padding:110px 10vw 80px;display:flex;flex-direction:column;justify-content:center;position:relative}
+    .eyebrow{color:var(--orange);font-size:.82rem;letter-spacing:2px;margin-bottom:24px;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:36px;height:1px;background:var(--orange)}
+    h1{font-size:clamp(3.2rem,9vw,8.2rem);line-height:1.18;letter-spacing:-5px;margin:0;font-weight:900;max-width:1000px}.outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.72)}
+    .hero p{color:var(--muted);font-size:1.1rem;max-width:620px;line-height:2.2;margin:30px 0 34px}.actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);padding:13px 23px;border-radius:8px;display:inline-flex;align-items:center;gap:12px;transition:transform .25s,border .25s,background .25s;cursor:none}.btn.primary{background:var(--orange);color:#111;border-color:var(--orange);font-weight:700}.btn:hover{transform:translateY(-4px);border-color:var(--orange)}.btn .arrow{font-size:1.1rem}
+    .hero-mark{position:absolute;left:9vw;bottom:13%;font-size:clamp(5rem,13vw,12rem);font-weight:900;color:rgba(255,255,255,.025);line-height:1;pointer-events:none}
+    .scrollhint{position:absolute;bottom:35px;right:10vw;color:#777;font-size:.72rem;display:flex;align-items:center;gap:12px}.scrollhint span{display:block;width:44px;height:1px;background:var(--orange);animation:stretch 1.5s infinite}@keyframes stretch{50%{transform:scaleX(.45);transform-origin:right}}
+    section{padding:110px 10vw;border-top:1px solid var(--line)}.section-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}.num{color:var(--orange);font-size:.78rem;letter-spacing:2px}.section-title{font-size:clamp(2rem,4vw,3.5rem);margin:10px 0 0;letter-spacing:-1.5px}.section-note{color:#777;font-size:.8rem}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:start}.about-copy{font-size:1.1rem;line-height:2.5;color:#c9c9c4}.about-copy strong{color:white}.about-copy .accent{color:var(--orange)}
+    .info-card{background:linear-gradient(145deg,#202020,#151515);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative;overflow:hidden}.info-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(255,106,26,.2);border-radius:50%;left:-55px;bottom:-65px;box-shadow:0 0 50px var(--glow)}
+    .info-card small{color:var(--orange)}.info-card h3{font-size:1.35rem;margin:12px 0}.info-card p{color:var(--muted);line-height:2;margin:0}
+    .interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.interest{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:12px;min-height:190px;transition:.3s;position:relative;overflow:hidden}.interest:hover{transform:translateY(-7px);border-color:rgba(255,106,26,.6);box-shadow:0 15px 45px rgba(0,0,0,.25)}.interest .icon{font-size:1.7rem;color:var(--orange)}.interest h3{margin:18px 0 8px}.interest p{color:var(--muted);line-height:1.9;font-size:.9rem;margin:0}
+    .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}.skill{background:var(--panel);padding:24px;border:1px solid var(--line);border-radius:10px}.skill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.skill-head span:last-child{color:var(--orange);font-size:.75rem}.track{height:4px;background:#333;border-radius:10px;overflow:hidden}.track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#ff9a54,var(--orange));border-radius:10px;transform-origin:right;animation:grow 1.2s both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .contact{background:var(--orange);color:#111;border-radius:16px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{font-size:clamp(2rem,4vw,3.5rem);margin:0}.contact p{margin:10px 0 0;color:rgba(0,0,0,.7)}.contact .btn{border-color:#111;color:#111}.contact .btn:hover{background:#111;color:white}
+    footer{padding:30px 10vw;color:#777;display:flex;justify-content:space-between;font-size:.78rem}
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+    #context{position:fixed;z-index:2000;display:none;min-width:190px;background:rgba(24,24,24,.96);border:1px solid rgba(255,106,26,.45);border-radius:12px;padding:9px;box-shadow:0 15px 55px #0009;backdrop-filter:blur(16px)}#context.show{display:block;animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:scale(.9) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}#context .ctx-title{padding:8px 11px;color:var(--orange);font-size:.7rem}#context a{display:block;padding:10px 12px;border-radius:7px;color:#ddd;font-size:.85rem}#context a:hover{background:#2b2b2b;color:var(--orange)}
+    .toast{position:fixed;bottom:25px;left:25px;background:#222;border:1px solid var(--orange);padding:12px 18px;border-radius:8px;z-index:2001;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+    @media(max-width:750px){body{cursor:auto}#pointer,#aura{display:none}header{padding:0 6vw;height:70px}nav{display:none}.hero{padding:90px 7vw 100px;min-height:calc(90vh - 70px)}h1{letter-spacing:-2px}.hero-mark{left:5vw;bottom:9%}section{padding:80px 7vw}.about-grid,.skills{grid-template-columns:1fr}.interest-grid{grid-template-columns:1fr}.contact{padding:30px;align-items:flex-start;flex-direction:column}.section-top{margin-bottom:30px}footer{padding:25px 7vw;gap:12px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<div id="aura"></div><div id="pointer"></div><div class="noise"></div>
+<header>
+  <a class="brand" href="#home">MSR<span><b>.</b></span></a>
+  <nav><a href="#about">درباره من</a><a href="#interests">علاقه‌مندی‌ها</a><a href="#skills">توانایی‌ها</a><a href="#contact">ارتباط</a></nav>
+  <div class="status"><i class="dot"></i> در حال یادگیری و پیشرفت</div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="eyebrow">رزومه شخصی / ۲۰۲۶</div>
+    <h1 class="reveal">محمدسبحان<br><span class="outline">رضایی</span></h1>
+    <p class="reveal">سلام! خوش اومدی. من به دنیای الکترونیک، فوتبال و بازی‌های فکری علاقه دارم؛ از یاد گرفتن چیزهای تازه تا تجربه کردن ایده‌هایی که می‌تونن به واقعیت تبدیل بشن.</p>
+    <div class="actions reveal"><a class="btn primary" href="#about">بیشتر با من آشنا شو <span class="arrow">↙</span></a><a class="btn" href="#contact">راه‌های ارتباطی <span class="arrow">↗</span></a></div>
+    <div class="hero-mark">MSR</div><div class="scrollhint">برای کشف بیشتر اسکرول کن <span></span></div>
+  </section>
+  <section id="about">
+    <div class="section-top reveal"><div><div class="num">01 / ABOUT</div><h2 class="section-title">کمی درباره من</h2></div><div class="section-note">شناختن، یاد گرفتن، تجربه کردن.</div></div>
+    <div class="about-grid">
+      <div class="about-copy reveal">من <strong>محمدسبحان رضایی</strong> هستم. از اون آدم‌هایی‌ام که دوست دارن چیزهای جدید رو کشف کنن و با تجربه‌های تازه، هر روز یه قدم جلوتر برن. <span class="accent">الکترونیک</span> یکی از علاقه‌های اصلی منه و از ساختن و شناختن چیزهای فنی لذت می‌برم. در کنار اون، فوتبال و بازی‌های فکری هم جای ویژه‌ای توی علاقه‌مندی‌هام دارن. برای من هر بازی، هر پروژه و هر تجربه، فرصتی برای فکر کردن و یاد گرفتنه.</div>
+      <div class="info-card reveal"><small>MY MINDSET</small><h3>کنجکاو، خلاق، اهل تجربه</h3><p>علاقه دارم ایده‌ها رو دنبال کنم، مهارت‌های تازه یاد بگیرم و از مسیر پیشرفت لذت ببرم.</p></div>
+    </div>
+  </section>
+  <section id="interests">
+    <div class="section-top reveal"><div><div class="num">02 / INTERESTS</div><h2 class="section-title">چیزهایی که دوست دارم</h2></div></div>
+    <div class="interest-grid">
+      <article class="interest reveal"><div class="icon">⌁</div><h3>الکترونیک</h3><p>دنیای مدارها، قطعات و ساخت ایده‌های فنی؛ علاقه‌ای که دوست دارم بیشتر دنبالش کنم.</p></article>
+      <article class="interest reveal"><div class="icon">⚽</div><h3>فوتبال</h3><p>فوتبال برای من فقط یک ورزش نیست؛ هیجان، تمرکز، تلاش و کار تیمی هم هست.</p></article>
+      <article class="interest reveal"><div class="icon">▦</div><h3>بازی‌های فکری</h3><p>از چالش‌های ذهنی و بازی‌های کارتی لذت می‌برم؛ مخصوصاً بازی‌هایی که به فکر و برنامه‌ریزی نیاز دارن.</p></article>
+    </div>
+  </section>
+  <section id="skills">
+    <div class="section-top reveal"><div><div class="num">03 / SKILLS</div><h2 class="section-title">توانایی‌ها و مهارت‌ها</h2></div><div class="section-note">در حال رشد و یادگیری</div></div>
+    <div class="skills">
+      <div class="skill reveal"><div class="skill-head"><strong>بازی‌های فکری و تحلیل موقعیت</strong><span>علاقه و توانایی</span></div><div class="track"><i style="--w:88%"></i></div></div>
+      <div class="skill reveal"><div class="skill-head"><strong>فوتبال و بازی تیمی</strong><span>علاقه و توانایی</span></div><div class="track"><i style="--w:82%"></i></div></div>
+      <div class="skill reveal"><div class="skill-head"><strong>کنجکاوی در الکترونیک</strong><span>در حال یادگیری</span></div><div class="track"><i style="--w:72%"></i></div></div>
+      <div class="skill reveal"><div class="skill-head"><strong>یادگیری و حل مسئله</strong><span>در حال پیشرفت</span></div><div class="track"><i style="--w:78%"></i></div></div>
+    </div>
+    <p style="color:#777;font-size:.78rem;margin-top:18px">نوارها صرفاً نمایشی هستند و سطح رسمی یا آزمون‌شده مهارت‌ها را نشان نمی‌دهند.</p>
+  </section>
+  <section id="contact">
+    <div class="contact reveal"><div><h2>در ارتباط باشیم؟</h2><p>برای آشنایی بیشتر یا گفت‌وگو، از راه ارتباطی زیر استفاده کن.</p></div><a class="btn" href="#" id="baleLink">ارتباط در بله <span class="arrow">↗</span></a></div>
+    <p style="color:#888;font-size:.78rem;line-height:2;margin-top:18px">برای فعال‌سازی دکمه بله، آی‌دی عمومی خودت را در کد جایگزین کن. بهتر است شماره تلفن شخصی را در یک سایت عمومی منتشر نکنی.</p>
+  </section>
+</main>
+<footer><span>© 2026 محمدسبحان رضایی</span><span>با علاقه ساخته شده — MSR</span></footer>
+<div id="context"><div class="ctx-title">منوی اختصاصی سایت</div><a href="#home">⌂　صفحه اصلی</a><a href="#about">◈　درباره من</a><a href="#interests">✳　علاقه‌مندی‌ها</a><a href="#skills">▤　مهارت‌ها</a><a href="#contact">↗　ارتباط با من</a></div>
+<div class="toast" id="toast">به سایت محمدسبحان خوش اومدی!</div>
+<script>
+  const pointer=document.querySelector('#pointer'), aura=document.querySelector('#aura');
+  let mx=innerWidth/2,my=innerHeight/2;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;pointer.style.left=mx+'px';pointer.style.top=my+'px';aura.style.left=mx+'px';aura.style.top=my+'px'});
+  document.querySelectorAll('a,.interest,.btn').forEach(el=>{el.addEventListener('mouseenter',()=>{pointer.style.width='42px';pointer.style.height='42px';pointer.style.background='rgba(255,106,26,.15)'});el.addEventListener('mouseleave',()=>{pointer.style.width='18px';pointer.style.height='18px';pointer.style.background='transparent'})});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  const context=document.querySelector('#context');
+  document.addEventListener('contextmenu',e=>{e.preventDefault();let x=Math.min(e.clientX,innerWidth-210),y=Math.min(e.clientY,innerHeight-250);context.style.left=x+'px';context.style.top=y+'px';context.classList.add('show')});
+  document.addEventListener('click',e=>{if(!context.contains(e.target))context.classList.remove('show');if(context.contains(e.target))context.classList.remove('show')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')context.classList.remove('show')});
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>context.classList.remove('show')));
+  const toast=document.querySelector('#toast');setTimeout(()=>{toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)},900);
+  // Replace the placeholder below with your public Bale username, for example: https://ble.ir/YourPublicID
+  const BALE_URL='https://ble.ir/rezahra84';
+  document.querySelector('#baleLink').href=BALE_URL;
+</script>
+</body>
+</html>
